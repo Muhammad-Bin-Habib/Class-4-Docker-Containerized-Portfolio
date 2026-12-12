@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Bin Habib — Data Engineer &amp; CS Student</title>
+  <meta
+    name="description"
+    content="Portfolio of Muhammad Bin Habib — Data Engineer and Computer Science Student at COMSATS University Islamabad, Abbottabad Campus."
+  />
+  <meta name="theme-color" content="#171923" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Persistent Navigation -->
+  <header class="top-bar" id="top-bar">
+    <button
+      type="button"
+      class="nav-btn nav-btn-left"
+      data-target="0"
+      aria-label="Go to About"
+    >
+      <span class="arrow" aria-hidden="true">&larr;</span>
+      <span>About</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-center"
+      data-target="1"
+      aria-label="Return to Main"
+    >
+      <span class="nav-dot" aria-hidden="true"></span>
+      <span id="active-label">Main</span>
+    </button>
+
+    <button
+      type="button"
+      class="nav-btn nav-btn-right"
+      data-target="2"
+      aria-label="Go to Work"
+    >
+      <span>Work</span>
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </button>
+  </header>
+
+  <!-- Horizontal 3-Panel Stage -->
+  <div class="viewport" id="viewport">
+    <div class="stage-track" id="stage-track">
+
+      <!-- ===================================================================
+           DESTINATION 0: ABOUT (SWIPE RIGHT — PERSONAL EDITORIAL)
+           =================================================================== -->
+      <section
+        class="panel panel-about"
+        id="panel-about"
+        aria-label="About Muhammad Bin Habib"
+      >
+        <div class="panel-inner about-inner">
+          <div class="about-top-return">
+            <span class="about-kicker">Liner Notes &middot; Muhammad Bin Habib</span>
+            <button type="button" class="inline-return" data-target="1">
+              Back to record &rarr;
+            </button>
+          </div>
+
+          <!-- 01. Opening Composition -->
+          <header class="about-hero">
+            <div class="about-hero-text">
+              <p class="about-role">Data Engineer &nbsp;|&nbsp; Computer Science Student</p>
+              <h2 class="about-name">
+                Muhammad<br />
+                <em>Bin Habib</em>
+              </h2>
+              <p class="about-intro">
+                I&rsquo;m a computer science student interested in building reliable data
+                systems, transforming raw information into meaningful insights, and
+                creating technology that solves practical problems.
+              </p>
+            </div>
+
+            <div class="listening-room" aria-label="Listening Room music player">
+              <div class="lr-header">
+                <span class="lr-kicker">SIDE B &mdash; LISTENING ROOM</span>
+              </div>
+
+              <button
+                type="button"
+                class="lr-vinyl-btn"
+                id="lr-vinyl-btn"
+                aria-pressed="false"
+                aria-label="Play or pause Dream a Little Dream of Me"
+              >
+                <svg
+                  class="lr-vinyl-svg"
+                  viewBox="0 0 360 360"
+                  width="360"
+                  height="360"
+                  role="img"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="lrVinylSheen" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#282C3D" stop-opacity="0.6" />
+                      <stop offset="50%" stop-color="#12141C" stop-opacity="0.96" />
+                      <stop offset="100%" stop-color="#090A0F" stop-opacity="1" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Outer record -->
+                  <circle cx="180" cy="180" r="176" fill="url(#lrVinylSheen)" stroke="#232634" stroke-width="1.2" />
+
+                  <!-- Concentric grooves -->
+                  <circle cx="180" cy="180" r="166" fill="none" stroke="#252938" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="158" fill="none" stroke="#1B1E29" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="150" fill="none" stroke="#282C3C" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="142" fill="none" stroke="#1B1E29" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="134" fill="none" stroke="#252938" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="126" fill="none" stroke="#1B1E29" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="118" fill="none" stroke="#282C3C" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="110" fill="none" stroke="#1B1E29" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="102" fill="none" stroke="#252938" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="94" fill="none" stroke="#1B1E29" stroke-width="0.65" />
+                  <circle cx="180" cy="180" r="86" fill="none" stroke="#282C3C" stroke-width="0.65" />
+
+                  <!-- Delicate lighting arcs -->
+                  <path
+                    d="M 52 104 A 150 150 0 0 1 130 40"
+                    fill="none"
+                    stroke="#F1E6D0"
+                    stroke-opacity="0.08"
+                    stroke-width="16"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 230 320 A 150 150 0 0 1 308 256"
+                    fill="none"
+                    stroke="#F1E6D0"
+                    stroke-opacity="0.06"
+                    stroke-width="14"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Vintage-style centre label -->
+                  <circle cx="180" cy="180" r="64" fill="#3458B5" />
+                  <circle cx="180" cy="180" r="58" fill="none" stroke="#F1E6D0" stroke-opacity="0.4" stroke-width="0.75" />
+                  <circle cx="180" cy="180" r="22" fill="none" stroke="#D65D3B" stroke-width="1.4" />
+
+                  <text x="180" y="142" text-anchor="middle" fill="#F1E6D0" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.8">
+                    SIDE B
+                  </text>
+                  <text x="180" y="153" text-anchor="middle" fill="#F1E6D0" fill-opacity="0.75" font-family="IBM Plex Mono, monospace" font-size="5.5" letter-spacing="1.2">
+                    33&#8531; RPM
+                  </text>
+                  <text x="180" y="213" text-anchor="middle" fill="#F1E6D0" font-family="Cormorant Garamond, serif" font-style="italic" font-size="10.5">
+                    Listening Room
+                  </text>
+                  <text x="180" y="224" text-anchor="middle" fill="#F1E6D0" fill-opacity="0.7" font-family="IBM Plex Mono, monospace" font-size="5" letter-spacing="1.4">
+                    AFTER HOURS
+                  </text>
+
+                  <!-- Spindle hole -->
+                  <circle cx="180" cy="180" r="5.5" fill="#F1E6D0" />
+                </svg>
+              </button>
+
+              <div class="lr-track-info">
+                <span class="lr-now-playing">NOW PLAYING:</span>
+                <p class="lr-track-title">Dream a Little Dream of Me</p>
+              </div>
+
+              <div class="lr-controls">
+                <button
+                  type="button"
+                  class="lr-play-btn"
+                  id="lr-play-btn"
+                  aria-label="Play"
+                >
+                  Play
+                </button>
+
+                <div class="lr-progress-wrap" aria-label="Playback progress">
+                  <div class="lr-progress-bar" id="lr-progress-bar"></div>
+                </div>
+
+                <label class="lr-volume-wrap" aria-label="Volume">
+                  <span class="lr-vol-label">Vol</span>
+                  <input
+                    type="range"
+                    id="lr-volume"
+                    class="lr-volume"
+                    min="0"
+                    max="1"
+                    step="0.05"
+                    value="0.6"
+                  />
+                </label>
+              </div>
+            </div>
+          </header>
+
+          <!-- 02. Professional Experience Timeline -->
+          <section class="about-section" aria-labelledby="exp-heading">
+            <h3 id="exp-heading" class="editorial-heading">Experience</h3>
+
+            <div class="timeline">
+              <article class="timeline-item timeline-primary">
+                <div class="timeline-meta">
+                  <span class="timeline-date">Aug 2026 &ndash; Sep 2026</span>
+                  <span class="timeline-mode">Onsite</span>
+                </div>
+                <div class="timeline-body">
+                  <h4 class="timeline-role">Data Engineer Intern</h4>
+                  <p class="timeline-org">WAPDA &mdash; Tarbela 5th Extension</p>
+                  <ul class="timeline-list">
+                    <li>Developed data pipeline workflows using headworks operational data for the Tarbela 5th Extension project.</li>
+                    <li>Used PostgreSQL to extract, query, transform, and analyze structured operational datasets.</li>
+                    <li>Cleaned and validated data to improve data quality and reliability for downstream analysis.</li>
+                    <li>Supported data workflows related to real-time flood management and predictive maintenance for powerhouses.</li>
+                    <li>Processed water and electricity-related operational metrics to support project analysis and reporting.</li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <div class="timeline-meta">
+                  <span class="timeline-date">Aug 2026 &ndash; Sep 2026</span>
+                  <span class="timeline-mode">Remote</span>
+                </div>
+                <div class="timeline-body">
+                  <h4 class="timeline-role">Training + Internship Program</h4>
+                  <p class="timeline-org">ATS (Advanced Telecom Services) AI Lab</p>
+                  <ul class="timeline-list">
+                    <li>Worked on machine learning projects involving data analysis, preprocessing, model development, and evaluation.</li>
+                    <li>Performed in-depth dataset analysis to identify patterns, relationships, and relevant features.</li>
+                    <li>Gained practical experience with cloud computing concepts and Microsoft Azure services through cloud-based machine learning projects.</li>
+                    <li>Applied Azure-based workflows to support machine learning project development and experimentation.</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03. Personality Interlude -->
+          <section class="about-interlude" aria-label="Personal perspective">
+            <blockquote class="interlude-quote">
+              &ldquo;I appreciate things that know what to leave out &mdash; in music,
+              in design, and in engineering.&rdquo;
+            </blockquote>
+            <p class="interlude-note">
+              Outside of data pipelines and coursework, I spend time listening to 1990s
+              jazz, reading, studying minimalist design, and exploring new ideas and
+              systems.
+            </p>
+          </section>
+
+          <!-- 04. Education & Certifications -->
+          <section class="about-section about-edu-cert" aria-label="Education and Certifications">
+            <div class="edu-block">
+              <h3 class="editorial-heading">Education</h3>
+              <p class="edu-degree">Bachelor of Science in Computer Science</p>
+              <p class="edu-school">COMSATS University Islamabad, Abbottabad Campus</p>
+              <p class="edu-dates">September 2023 &ndash; August 2027</p>
+            </div>
+
+            <div class="cert-block">
+              <h3 class="editorial-heading">Certifications</h3>
+              <ul class="cert-list">
+                <li>
+                  <span class="cert-name">Huawei HCIA-AI V3.5</span>
+                  <span class="cert-id">Credential ID: EBG20250926018903</span>
+                </li>
+                <li>
+                  <span class="cert-name">Google Foundations of Data Science</span>
+                  <span class="cert-id">Credential ID: IC13KRYU9NOF</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- 05. Technical Expertise -->
+          <section class="about-section" aria-labelledby="skills-heading">
+            <h3 id="skills-heading" class="editorial-heading">Technical Expertise</h3>
+            <div class="skills-grid">
+              <div class="skill-group">
+                <h4 class="skill-cat">Programming Languages</h4>
+                <p class="skill-items">Python, SQL, Java</p>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-cat">Data Engineering</h4>
+                <p class="skill-items">PostgreSQL, SQL Querying, Data Pipelines, Data Cleaning, Data Validation, Data Transformation</p>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-cat">Data &amp; Analytics</h4>
+                <p class="skill-items">Pandas, NumPy, Matplotlib, Seaborn, Excel, OpenPyXL</p>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-cat">Machine Learning</h4>
+                <p class="skill-items">Scikit-Learn, Regression, Feature Engineering, Model Evaluation, Anomaly Detection</p>
+              </div>
+              <div class="skill-group">
+                <h4 class="skill-cat">Cloud &amp; Tools</h4>
+                <p class="skill-items">Microsoft Azure, Docker, Git, GitHub, Jupyter, Streamlit</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06. About Contact Footer -->
+          <footer class="about-footer">
+            <a href="mailto:mbh002299@gmail.com" class="about-contact-link">mbh002299@gmail.com</a>
+            <a href="tel:+923317762111" class="about-contact-link">+92 331-7762111</a>
+            <a href="https://linkedin.com/in/muhammad-bin-habib-8458bb263" target="_blank" rel="noopener noreferrer" class="about-contact-link">LinkedIn &#8599;</a>
+            <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="about-contact-link">GitHub &#8599;</a>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           DESTINATION 1: MAIN LANDING PAGE (PRESERVED — 3 SECTIONS)
+           =================================================================== -->
+      <main class="panel panel-main" id="panel-main" aria-label="Main">
+        <div class="panel-inner main-inner">
+
+          <!-- 1 & 2: UNIFIED HERO COMPOSITION (NAME + LARGE VINYL DISC) -->
+          <section class="hero-stage" aria-label="Introduction and vinyl centerpiece">
+            <h1 class="hero-title">
+              <span class="hero-first">Muhammad</span>
+              <span class="hero-last">Bin Habib</span>
+            </h1>
+
+            <div class="vinyl-center">
+              <button
+                type="button"
+                class="vinyl-button"
+                id="vinyl-toggle"
+                aria-pressed="true"
+                aria-label="Toggle vinyl record rotation"
+                title="Click to pause or resume rotation"
+              >
+                <svg
+                  class="vinyl-disc"
+                  viewBox="0 0 500 500"
+                  width="500"
+                  height="500"
+                  role="img"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="vinylSheen" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#2A2E3F" stop-opacity="0.55" />
+                      <stop offset="45%" stop-color="#13151E" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#0B0C12" stop-opacity="1" />
+                    </radialGradient>
+                  </defs>
+
+                  <circle cx="250" cy="250" r="244" fill="url(#vinylSheen)" stroke="#2E3244" stroke-width="1.5" />
+
+                  <circle cx="250" cy="250" r="232" fill="none" stroke="#262A38" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="222" fill="none" stroke="#1C1F2B" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="212" fill="none" stroke="#2A2E3E" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="202" fill="none" stroke="#1C1F2B" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="192" fill="none" stroke="#282C3C" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="182" fill="none" stroke="#1B1E29" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="172" fill="none" stroke="#2A2E3E" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="162" fill="none" stroke="#1C1F2B" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="152" fill="none" stroke="#282C3C" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="142" fill="none" stroke="#1B1E29" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="132" fill="none" stroke="#2A2E3E" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="122" fill="none" stroke="#1C1F2B" stroke-width="0.7" />
+                  <circle cx="250" cy="250" r="112" fill="none" stroke="#282C3C" stroke-width="0.7" />
+
+                  <path
+                    d="M 70 142 A 210 210 0 0 1 178 52"
+                    fill="none"
+                    stroke="#F1E6D0"
+                    stroke-opacity="0.08"
+                    stroke-width="22"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M 322 448 A 210 210 0 0 1 430 358"
+                    fill="none"
+                    stroke="#F1E6D0"
+                    stroke-opacity="0.06"
+                    stroke-width="18"
+                    stroke-linecap="round"
+                  />
+
+                  <circle cx="250" cy="250" r="88" fill="#3458B5" />
+                  <circle cx="250" cy="250" r="81" fill="none" stroke="#F1E6D0" stroke-opacity="0.32" stroke-width="0.8" />
+                  <circle cx="250" cy="250" r="30" fill="none" stroke="#D65D3B" stroke-width="1.6" />
+
+                  <text x="250" y="196" text-anchor="middle" fill="#F1E6D0" font-family="IBM Plex Mono, monospace" font-size="9.5" letter-spacing="2.5">
+                    THAT&rsquo;S LIFE
+                  </text>
+                  <text x="250" y="211" text-anchor="middle" fill="#F1E6D0" fill-opacity="0.75" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.6">
+                    33&#8531; RPM
+                  </text>
+                  <text x="250" y="296" text-anchor="middle" fill="#F1E6D0" font-family="Cormorant Garamond, serif" font-style="italic" font-size="14" letter-spacing="0.6">
+                    M. B. Habib
+                  </text>
+                  <text x="250" y="312" text-anchor="middle" fill="#F1E6D0" fill-opacity="0.7" font-family="IBM Plex Mono, monospace" font-size="7" letter-spacing="1.8">
+                    SIDE A
+                  </text>
+
+                  <circle cx="250" cy="250" r="7.5" fill="#171923" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="hero-statement">
+              Somewhere between data, design, and everything in between.
+            </p>
+          </section>
+
+          <!-- 3. CONNECTION -->
+          <section class="main-connection" aria-label="Contact and links">
+            <p class="connection-invite">
+              Good things happen when curiosity has room to breathe.
+            </p>
+            <div class="connection-links">
+              <a href="mailto:mbh002299@gmail.com" class="conn-link">
+                mbh002299@gmail.com
+              </a>
+              <a href="tel:+923317762111" class="conn-link">
+                +92 331-7762111
+              </a>
+              <a
+                href="https://github.com/Muhammad-Bin-Habib"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="conn-link"
+              >
+                GitHub &#8599;
+              </a>
+              <a
+                href="https://linkedin.com/in/muhammad-bin-habib-8458bb263"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="conn-link"
+              >
+                LinkedIn &#8599;
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- ===================================================================
+           DESTINATION 2: WORK (SWIPE LEFT — REAL PROJECTS)
+           =================================================================== -->
+      <section
+        class="panel panel-work"
+        id="panel-work"
+        aria-label="Selected Work"
+      >
+        <div class="panel-inner work-inner">
+          <div class="work-top-return">
+            <button type="button" class="inline-return" data-target="1">
+              &larr; Back to record
+            </button>
+          </div>
+
+          <header class="work-header">
+            <h2 class="work-title">Selected <em>Work</em></h2>
+            <p class="work-lead">
+              Data engineering, predictive modeling, automation, and secure systems.
+            </p>
+          </header>
+
+          <div class="work-list">
+            <article class="work-project">
+              <div class="project-index">01</div>
+              <div class="project-body">
+                <h3 class="project-name">Pakistan Flood Risk Prediction Using Machine Learning</h3>
+                <p class="project-summary">
+                  End-to-end machine learning pipeline using 12 years of historical flood
+                  data across Pakistan to analyze regional flood impact and predict future
+                  trends through 2030. Identified infrastructure-related indicators—such as
+                  houses and roads damaged—as key predictors of affected population,
+                  achieving an R&sup2; score of 0.86 with Linear Regression.
+                </p>
+                <div class="project-bottom">
+                  <span class="project-tech">Python &middot; Pandas &middot; NumPy &middot; Scikit-Learn &middot; Matplotlib &middot; Seaborn</span>
+                  <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-project">
+              <div class="project-index">02</div>
+              <div class="project-body">
+                <h3 class="project-name">PRISM-T &mdash; Prognostic Remaining-life Inference System for Turbofans</h3>
+                <p class="project-summary">
+                  Predictive maintenance system built on NASA&rsquo;s C-MAPSS FD001 dataset
+                  to estimate Remaining Useful Life (RUL) from engine sensor data. Trained
+                  and compared three regression models, implemented Isolation Forest for
+                  anomaly detection, and built a Streamlit dashboard for engine-level
+                  analysis and model evaluation.
+                </p>
+                <div class="project-bottom">
+                  <span class="project-tech">Python &middot; Pandas &middot; NumPy &middot; Scikit-Learn &middot; Streamlit</span>
+                  <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-project">
+              <div class="project-index">03</div>
+              <div class="project-body">
+                <h3 class="project-name">Hospital Data Analytics Automation System</h3>
+                <p class="project-summary">
+                  Python-based reporting pipeline automating hospital data cleaning,
+                  patient demographic analysis, departmental revenue tracking, and trend
+                  visualization with automated Excel report generation—reducing manual
+                  reporting effort by approximately 80%.
+                </p>
+                <div class="project-bottom">
+                  <span class="project-tech">Python &middot; Pandas &middot; Matplotlib &middot; OpenPyXL &middot; Excel</span>
+                  <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-project">
+              <div class="project-index">04</div>
+              <div class="project-body">
+                <h3 class="project-name">Corporate Expense Analytics System</h3>
+                <p class="project-summary">
+                  Automated expense reporting and financial analysis workflow providing
+                  category-level spending breakdowns, trend analysis, budget monitoring,
+                  and visual analytical summaries—reducing manual reporting effort by
+                  approximately 75%.
+                </p>
+                <div class="project-bottom">
+                  <span class="project-tech">Python &middot; Pandas &middot; Matplotlib &middot; Jupyter Notebook</span>
+                  <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="work-project">
+              <div class="project-index">05</div>
+              <div class="project-body">
+                <h3 class="project-name">MentorLink &mdash; Secure Teacher-Student Feedback System</h3>
+                <p class="project-summary">
+                  Secure communication platform built with Flask and SQLite, featuring
+                  AES-256 encryption via Fernet, RSA digital signatures for sender
+                  authentication, SHA-256 integrity verification, automated audit logging,
+                  and ephemeral messaging.
+                </p>
+                <div class="project-bottom">
+                  <span class="project-tech">Python &middot; Flask &middot; SQLite &middot; HTML &middot; CSS &middot; JavaScript &middot; RSA &middot; AES &middot; SHA-256</span>
+                  <a href="https://github.com/Muhammad-Bin-Habib" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub &#8599;
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

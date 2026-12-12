@@ -1,0 +1,925 @@
+/* ==========================================================================
+   AFTER HOURS — Art Direction Revision 02
+   Deep ink: #171923 | Warm cream: #F1E6D0 | Cobalt: #3458B5 | Orange: #D65D3B
+   ========================================================================== */
+
+:root {
+  --ink: #171923;
+  --cream: #F1E6D0;
+  --cream-soft: rgba(241, 230, 208, 0.78);
+  --ink-soft: rgba(23, 25, 35, 0.72);
+  --cobalt: #3458B5;
+  --orange: #D65D3B;
+
+  --hairline-dark: rgba(241, 230, 208, 0.14);
+  --hairline-light: rgba(23, 25, 35, 0.15);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--cobalt);
+  color: var(--cream);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid var(--orange);
+  outline-offset: 4px;
+}
+
+/* Subtle paper grain */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   MINIMAL PERSISTENT NAVIGATION
+   ========================================================================== */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 54px;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(23, 25, 35, 0.9);
+  border-bottom: 1px solid var(--hairline-dark);
+  color: var(--cream);
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+.top-bar.is-light {
+  background-color: rgba(241, 230, 208, 0.92);
+  color: var(--ink);
+  border-bottom-color: var(--hairline-light);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-block: 0.35rem;
+  transition: color 0.25s var(--ease);
+}
+
+.nav-btn:hover {
+  color: var(--orange);
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+
+.nav-btn-left:hover .arrow {
+  transform: translateX(-3px);
+}
+
+.nav-btn-right:hover .arrow {
+  transform: translateX(3px);
+}
+
+.nav-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  transition: opacity 0.25s var(--ease);
+}
+
+.nav-center:hover {
+  opacity: 1;
+}
+
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--orange);
+}
+
+/* ==========================================================================
+   HORIZONTAL 3-PANEL STAGE
+   ========================================================================== */
+.viewport {
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+}
+
+.stage-track {
+  display: flex;
+  width: 300vw;
+  height: 100%;
+  transform: translateX(-100vw);
+  transition: transform 0.65s var(--ease);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-track {
+    transition: none;
+  }
+}
+
+.panel {
+  width: 100vw;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 54px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.panel-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2rem, 4.5vw, 3.75rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+/* ==========================================================================
+   MAIN PAGE — UNIFIED ARTWORK COMPOSITION
+   ========================================================================== */
+.panel-main {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+.main-inner {
+  min-height: calc(100dvh - 54px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.hero-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: clamp(460px, 66vh, 660px);
+  padding-block: 1rem;
+}
+
+/* Name positioned to overlap & anchor the upper-left axis of the vinyl */
+.hero-title {
+  position: relative;
+  z-index: 3;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  margin: 0;
+  pointer-events: none;
+  align-self: start;
+  padding-top: clamp(0.5rem, 2vh, 1.5rem);
+}
+
+.hero-first {
+  display: block;
+  font-size: clamp(3.2rem, 7.6vw, 6.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+}
+
+.hero-last {
+  display: block;
+  font-style: italic;
+  font-size: clamp(3.6rem, 8.6vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  padding-left: clamp(1.5rem, 6vw, 5.5rem);
+  color: var(--cream);
+}
+
+/* Large Central Vinyl Disc */
+.vinyl-center {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+.vinyl-button {
+  display: block;
+  border-radius: 50%;
+  filter: drop-shadow(0 28px 55px rgba(0, 0, 0, 0.55));
+  transition: transform 0.5s var(--ease);
+}
+
+.vinyl-button:hover {
+  transform: scale(1.02);
+}
+
+.vinyl-disc {
+  width: clamp(300px, 46vw, 520px);
+  height: auto;
+  display: block;
+  animation: vinyl-spin 28s linear infinite;
+}
+
+.vinyl-button.is-paused .vinyl-disc {
+  animation-play-state: paused;
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-disc {
+    animation: none;
+  }
+}
+
+.hero-statement {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  justify-self: end;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.55;
+  color: var(--cream-soft);
+  max-width: 30ch;
+  text-align: right;
+  margin: 0;
+}
+
+/* 3. Connection */
+.main-connection {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline-dark);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem 2rem;
+}
+
+.connection-invite {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  margin: 0;
+  color: var(--cream);
+}
+
+.connection-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.conn-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  border-bottom: 1px solid var(--cobalt);
+  padding-bottom: 0.15rem;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.conn-link:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+/* ==========================================================================
+   ABOUT PAGE — PERSONAL EDITORIAL
+   ========================================================================== */
+.panel-about {
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.about-top-return,
+.work-top-return {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.about-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+
+.inline-return {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  transition: color 0.25s var(--ease);
+}
+
+.panel-work .inline-return {
+  color: var(--cream-soft);
+}
+
+.inline-return:hover {
+  color: var(--orange);
+}
+
+/* 01. Opening Composition */
+.about-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+  margin-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.about-role {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--cobalt);
+  margin: 0 0 1rem;
+}
+
+.about-name {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 6.5vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.75rem;
+  color: var(--ink);
+}
+
+.about-name em {
+  color: var(--cobalt);
+}
+
+.about-intro {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--ink);
+  max-width: 52ch;
+  margin: 0;
+}
+
+/* Listening Room Vinyl Player */
+.listening-room {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.lr-header {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  justify-content: center;
+}
+
+.lr-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.lr-vinyl-btn {
+  display: block;
+  border-radius: 50%;
+  filter: drop-shadow(0 18px 32px rgba(23, 25, 35, 0.22));
+  transition: transform 0.45s var(--ease);
+}
+
+.lr-vinyl-btn:hover {
+  transform: scale(1.02);
+}
+
+.lr-vinyl-svg {
+  width: clamp(260px, 28vw, 350px);
+  height: auto;
+  display: block;
+  animation: vinyl-spin 24s linear infinite;
+  animation-play-state: paused;
+}
+
+.lr-vinyl-btn.is-playing .lr-vinyl-svg {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-vinyl-svg {
+    animation: none;
+  }
+}
+
+.lr-track-info {
+  text-align: center;
+}
+
+.lr-now-playing {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--orange);
+  margin-bottom: 0.2rem;
+}
+
+.lr-track-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+.lr-controls {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lr-play-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  border-bottom: 1px solid var(--cobalt);
+  padding-bottom: 0.1rem;
+  min-width: 44px;
+  text-align: left;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.lr-play-btn:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+.lr-progress-wrap {
+  flex: 1;
+  height: 2px;
+  background-color: var(--hairline-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.lr-progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: var(--cobalt);
+  transition: width 0.25s linear;
+}
+
+.lr-volume-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lr-vol-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lr-volume {
+  width: 56px;
+  accent-color: var(--cobalt);
+  cursor: pointer;
+}
+
+/* Shared Editorial Section */
+.about-section {
+  margin-bottom: clamp(4rem, 8vw, 6rem);
+}
+
+.editorial-heading {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0 0 2rem;
+}
+
+/* 02. Experience Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.25rem 3rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--hairline-light);
+}
+
+.timeline-primary {
+  border-top: 2px solid var(--cobalt);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.25rem;
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.timeline-mode {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--orange);
+}
+
+.timeline-role {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  line-height: 1.15;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+.timeline-org {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.98rem;
+  color: var(--cobalt);
+  margin: 0 0 1.15rem;
+}
+
+.timeline-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  max-width: 60ch;
+}
+
+.timeline-list li {
+  font-size: 1.05rem;
+  line-height: 1.68;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+
+/* 03. Personality Interlude */
+.about-interlude {
+  margin-block: clamp(4rem, 8vw, 6.5rem);
+  padding-left: clamp(1.25rem, 4vw, 3rem);
+  border-left: 2px solid var(--orange);
+  max-width: 58ch;
+}
+
+.interlude-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+
+.interlude-note {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* 04. Education & Certifications */
+.about-edu-cert {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 4rem;
+}
+
+.edu-degree {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.edu-school {
+  font-size: 1.05rem;
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+}
+
+.edu-dates {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cert-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cert-name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+.cert-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+/* 05. Technical Expertise */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 3.5rem;
+}
+
+.skill-cat {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin: 0 0 0.45rem;
+}
+
+.skill-items {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* 06. About Footer */
+.about-footer {
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline-light);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+}
+
+.about-contact-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--cobalt);
+  padding-bottom: 0.15rem;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.about-contact-link:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+/* ==========================================================================
+   WORK PAGE — SELECTED REAL PROJECTS
+   ========================================================================== */
+.panel-work {
+  background-color: var(--ink);
+  color: var(--cream);
+}
+
+.work-header {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.work-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  margin: 0 0 0.85rem;
+}
+
+.work-title em {
+  color: var(--cobalt);
+}
+
+.work-lead {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1.05rem;
+  color: var(--cream-soft);
+  margin: 0;
+  max-width: 48ch;
+}
+
+.work-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-project {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 1rem 2.5rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--hairline-dark);
+  transition: border-color 0.3s var(--ease);
+}
+
+.work-project:hover {
+  border-top-color: var(--cobalt);
+}
+
+.project-index {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  padding-top: 0.4rem;
+}
+
+.project-name {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.15;
+  margin: 0 0 0.85rem;
+  color: var(--cream);
+}
+
+.project-summary {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--cream-soft);
+  margin: 0 0 1.25rem;
+  max-width: 62ch;
+}
+
+.project-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-tech {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  color: var(--cream-soft);
+}
+
+.project-link {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cream);
+  border-bottom: 1px solid var(--cobalt);
+  padding-bottom: 0.15rem;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.project-link:hover {
+  color: var(--orange);
+  border-bottom-color: var(--orange);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 860px) {
+  .hero-stage {
+    min-height: auto;
+    gap: 1.5rem;
+    padding-block: 1rem 0.5rem;
+  }
+
+  .vinyl-center {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    justify-self: center;
+  }
+
+  .vinyl-disc {
+    width: clamp(260px, 72vw, 360px);
+  }
+
+  .hero-statement {
+    justify-self: start;
+    text-align: left;
+  }
+
+  .about-hero,
+  .timeline-item,
+  .about-edu-cert,
+  .skills-grid,
+  .work-project {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .about-hero-motif {
+    justify-content: flex-start;
+  }
+}
